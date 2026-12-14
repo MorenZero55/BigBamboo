@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #080F1B;
+  --color-surface: #101B2B;
+  --color-surface-elevated: #17253B;
+  --color-accent: #38AFFF;
+  --color-accent-soft: #75C9FF;
+}
+
+:root {
+  --tg-safe-top: 0px;
+  --tg-safe-bottom: 0px;
+  --tg-viewport-stable-height: 100dvh;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #080F1B;
+    color: #F4F8FF;
+    font-family: var(--font-sans);
+    overscroll-behavior-y: contain;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (max-width: 640px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.pt-safe {
+  padding-top: max(env(safe-area-inset-top, 0px), var(--tg-safe-top, 0px));
+}
+
+.pb-safe {
+  padding-bottom: max(0.35rem, max(env(safe-area-inset-bottom, 0px), var(--tg-safe-bottom, 0px)));
+}
+
+.min-h-tg {
+  min-height: var(--tg-viewport-stable-height, 100dvh);
+}
+
+@keyframes egg-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-egg-float {
+  animation: egg-float 4.2s ease-in-out infinite;
+}
+
+@keyframes shockwave {
+  0% {
+    transform: scale(0.4);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.animate-shockwave {
+  animation: shockwave 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-egg-float,
+  .animate-shockwave {
+    animation: none !important;
+  }
+}
